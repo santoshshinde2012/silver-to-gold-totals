@@ -1,4 +1,4 @@
-"""Companion code for the article "One Silver Row Changed. Which Gold Totals Must Change?"."""
+"""Repair Silver-to-Gold aggregates, run on local Delta tables."""
 
 from __future__ import annotations
 

@@ -1,4 +1,4 @@
-"""The article's example, step by step. Returns every result the article quotes."""
+"""The example, step by step. Returns every result the run reports."""
 
 from __future__ import annotations
 
