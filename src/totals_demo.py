@@ -11,7 +11,7 @@ from .scenario import CODE_ROOT, run
 
 
 def report(out: dict[str, Any]) -> list[str]:
-    """The lines the article quotes, in order. Each Gold value is (amount, orders, distinct customers)."""
+    """The lines the demo prints, in order. Each Gold value is (amount, orders, distinct customers)."""
     lines = [
         f"deltalake {out['deltalake']} on local disk; not a Databricks runtime",
         f"0. Gold from Silver v0: {out['gold_v0_rows']} groups; "

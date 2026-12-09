@@ -1,4 +1,4 @@
-"""Shared fixture: one full run of the article's example on a temporary Delta lake."""
+"""Shared fixture: one full run of the example on a temporary Delta lake."""
 
 from __future__ import annotations
 

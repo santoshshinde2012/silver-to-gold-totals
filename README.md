@@ -2,7 +2,7 @@
 
 **Repair the Gold aggregates affected by a Silver change, and prove the result against a full rebuild.**
 
-An executable companion to **One Silver Row Changed. Which Gold Totals Must Change?** This project demonstrates why an order moving between dates or regions requires repairing both groups, why an upsert leaves obsolete groups behind, and why distinct customer counts cannot be repaired by simple subtraction.
+An executable example. This project demonstrates why an order moving between dates or regions requires repairing both groups, why an upsert leaves obsolete groups behind, and why distinct customer counts cannot be repaired by simple subtraction.
 
 Built with Python, pandas, PyArrow, and open-source Delta Lake (`deltalake` / delta-rs). Silver and every Gold variant are real Delta tables on local disk. The order data is synthetic; the demo runs without Spark or a Databricks workspace.
 
@@ -167,7 +167,7 @@ Globbing all Parquet files can include obsolete rows. The small evidence files u
 
 Calculations live in `totals.py`, repair strategies in `repairs.py`, and release handling in `pipeline.py`. Storage interfaces are defined in `protocols.py` and implemented by the Delta adapters in `repository.py`. The scenario connects these components; separate modules provide console reporting and table inspection.
 
-The comparison harness invokes each strategy through `GoldRepair`. Three strategies deliberately produce incorrect results; comparison with the full rebuild exposes those failures. [`test_storage_contracts.py`](tests/test_storage_contracts.py) checks the same storage behavior against memory and Delta adapters; [`test_article_claims.py`](tests/test_article_claims.py) checks the scenario outcomes.
+The comparison harness invokes each strategy through `GoldRepair`. Three strategies deliberately produce incorrect results; comparison with the full rebuild exposes those failures. [`test_storage_contracts.py`](tests/test_storage_contracts.py) checks the same storage behavior against memory and Delta adapters; [`test_example_results.py`](tests/test_example_results.py) checks the scenario outcomes.
 
 The adapters validate update fields and types, escape SQL string literals, reject duplicate Gold keys and replacement rows outside the declared scope, and preserve the Gold schema for empty results.
 
